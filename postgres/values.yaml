@@ -1,0 +1,14 @@
+postgresql:
+  global:
+    postgresql:
+      auth:
+        username: "pguser"
+        existingSecret: "postgres-secret"
+        secretKeys:
+          adminPasswordKey: "admin-password"
+          userPasswordKey: "user-password"
+
+primary:
+  persistence:
+    enabled: true
+    size: "8Gi"
