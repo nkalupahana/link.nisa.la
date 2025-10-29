@@ -9,6 +9,8 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import { RequestContext } from "@mikro-orm/core";
+import orm from "./db";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -73,3 +75,10 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     </main>
   );
 }
+
+const mikroOrmMiddleware: Route.MiddlewareFunction = (_, next) => {
+  console.log("mikroOrmMiddleware");
+  RequestContext.create(orm.em, next);
+};
+
+export const middleware = [mikroOrmMiddleware];
