@@ -1,7 +1,4 @@
-import type { Route } from "./+types/home";
-import { Welcome } from "../welcome/welcome";
-import orm from "~/db";
-import { Item } from "~/entities/item";
+import { Container, Title } from "@mantine/core";
 
 export function meta() {
   return [
@@ -10,12 +7,15 @@ export function meta() {
   ];
 }
 
-export async function loader() {
-  const items = await orm.em.find(Item, {});
-  return items;
-}
-
-export default function Home({ loaderData }: Route.ComponentProps) {
-  console.log(loaderData);
-  return <Welcome />;
+export default function Home() {
+  return (
+    <Container px="lg" py="xl">
+      <Title>link.nisa.la</Title>
+      <p>
+        Nothing to see here!
+        <br />
+        Navigate to the Admin dashboard to manage links.
+      </p>
+    </Container>
+  );
 }
