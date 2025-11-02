@@ -75,10 +75,3 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     </main>
   );
 }
-
-const mikroOrmMiddleware: Route.MiddlewareFunction = (_, next) => {
-  console.log("mikroOrmMiddleware");
-  RequestContext.create(orm.em, next);
-};
-
-export const middleware = [mikroOrmMiddleware];
