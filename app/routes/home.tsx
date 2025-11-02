@@ -2,7 +2,6 @@ import type { Route } from "./+types/home";
 import { Welcome } from "../welcome/welcome";
 import orm from "~/db";
 import { Item } from "~/entities/item";
-import { RequestContext } from "@mikro-orm/postgresql";
 
 export function meta() {
   return [
@@ -12,7 +11,7 @@ export function meta() {
 }
 
 export async function loader() {
-  const items = await orm.em.fork().find(Item, {});
+  const items = await orm.em.find(Item, {});
   return items;
 }
 

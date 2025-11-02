@@ -1,14 +1,12 @@
-import { type Options, PostgreSqlDriver } from "@mikro-orm/postgresql";
-import { TsMorphMetadataProvider } from "@mikro-orm/reflection";
+import { type Options, SqliteDriver } from "@mikro-orm/sqlite";
+import { Item } from "./app/entities/item";
+import { Link } from "./app/entities/link";
 
 const config = {
-  driver: PostgreSqlDriver,
-  dbName: "postgres",
-  entities: ["build/server/*.d.ts"],
-  entitiesTs: ["app/entities/*.ts"],
-  metadataProvider: TsMorphMetadataProvider,
+  driver: SqliteDriver,
+  dbName: "sqlite.db",
+  entities: [Item, Link],
   debug: true,
-  preferTs: true,
 } satisfies Options;
 
 export default config;

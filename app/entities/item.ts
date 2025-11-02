@@ -1,13 +1,24 @@
-import { BaseEntity, Entity, PrimaryKey, Property } from "@mikro-orm/core";
+import { BaseEntity, EntitySchema } from "@mikro-orm/core";
 
-@Entity()
 export class Item extends BaseEntity {
-  @PrimaryKey()
   id!: number;
-
-  @Property()
   slug!: string;
-
-  @Property()
+  type!: string;
   createdAt: Date = new Date();
 }
+
+export const schema = new EntitySchema<Item>({
+  class: Item,
+  extends: BaseEntity,
+  discriminatorColumn: "type",
+  discriminatorMap: {
+    link: "Link",
+  },
+  abstract: true,
+  properties: {
+    id: { type: "number", primary: true },
+    slug: { type: "string", unique: true },
+    type: { type: "string" },
+    createdAt: { type: "date" },
+  },
+});
