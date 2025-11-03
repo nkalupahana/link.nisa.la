@@ -1,12 +1,12 @@
+import { redirect } from "react-router";
 import type { Route } from "./+types/redirect";
 
-export function loader({ request }: Route.LoaderArgs) {
-  const url = new URL(request.url);
-  return Response.redirect(`${url.origin}/admin/links`);
+export function loader() {
+  return redirect("/admin/links");
 }
 
 const Redirect = () => {
-  return <p>test</p>;
+  return null;
 };
 
 export default Redirect;

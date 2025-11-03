@@ -17,6 +17,7 @@
     "@mikro-orm/postgresql": "^6.5.9",
     "@react-router/express": "^7.9.5",
     "@react-router/node": "^7.9.5",
+    "@tabler/icons-react": "^3.35.0",
     "compression": "^1.8.1",
     "cross-env": "^10.1.0",
     "express": "^5.1.0",
