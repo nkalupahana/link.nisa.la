@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: link-shortener
+  labels:
+    app: link-shortener
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: link-shortener
+  template:
+    metadata:
+      labels:
+        app: link-shortener
+    spec:
+      containers:
+        - name: link-shortener
+          image: link-shortener:{{ .Values.image.tag }}
+          imagePullPolicy: Never
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+              ephemeral-storage: 1Gi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          env:
+            - name: POSTGRES_HOST
+              value: postgres-postgresql.default.svc.cluster.local
+            - name: POSTGRES_USER
+              value: pguser
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: user-password
+      automountServiceAccountToken: false

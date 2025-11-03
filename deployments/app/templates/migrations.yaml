@@ -1,0 +1,17 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: link-shortener-migrations
+  annotations:
+    "helm.sh/hook": pre-install
+    "helm.sh/hook-delete-policy": hook-succeeded
+spec:
+  template:
+    metadata:
+      name: link-shortener-migrations
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: run-migrations
+          image: "link-shortener:{{ .Values.image.tag }}"
+          command: ["npm", "run", "orm", "migrate", "--", "migration:up"]

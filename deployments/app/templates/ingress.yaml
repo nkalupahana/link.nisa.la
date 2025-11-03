@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: link-shortener-ingress
+spec:
+  ingressClassName: cloudflare-tunnel
+  rules:
+    - host: "link.nisa.la"
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: link-shortener-service
+                port:
+                  number: 80
