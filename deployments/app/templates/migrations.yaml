@@ -10,8 +10,19 @@ spec:
     metadata:
       name: link-shortener-migrations
     spec:
+      automountServiceAccountToken: false
       restartPolicy: Never
       containers:
         - name: run-migrations
           image: "link-shortener:{{ .Values.image.tag }}"
-          command: ["npm", "run", "orm", "migrate", "--", "migration:up"]
+          command: ["npm", "run", "orm", "--", "migration:up"]
+          env:
+            - name: POSTGRES_HOST
+              value: postgres-postgresql.default.svc.cluster.local
+            - name: POSTGRES_USER
+              value: pguser
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: user-password
