@@ -15,25 +15,27 @@ spec:
         app: link-shortener
     spec:
       containers:
-      - name: link-shortener
-        image: link-shortener:latest
-        imagePullPolicy: Never
-        resources:
-          requests:
-            cpu: 100m
-            memory: 128Mi
-            ephemeral-storage: 1Gi
-          limits:
-            cpu: 500m
-            memory: 512Mi
-        env:
-          - name: POSTGRES_USER
-            value: pguser
-          - name: POSTGRES_PASSWORD
-            valueFrom:
-              secretKeyRef:
-                name: postgres-secret
-                key: user-password
+        - name: link-shortener
+          image: link-shortener:latest
+          imagePullPolicy: Never
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+              ephemeral-storage: 1Gi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          env:
+            - name: POSTGRES_HOST
+              value: postgres-postgresql.default.svc.cluster.local
+            - name: POSTGRES_USER
+              value: pguser
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-secret
+                  key: user-password
       automountServiceAccountToken: false
 ---
 apiVersion: v1
@@ -55,13 +57,13 @@ metadata:
 spec:
   ingressClassName: cloudflare-tunnel
   rules:
-  - host: "link.nisa.la"
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: link-shortener-service
-            port:
-              number: 80
+    - host: "link.nisa.la"
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: link-shortener-service
+                port:
+                  number: 80
