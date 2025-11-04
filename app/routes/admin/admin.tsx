@@ -1,11 +1,4 @@
-import {
-  Button,
-  Container,
-  Group,
-  SegmentedControl,
-  Space,
-  Title,
-} from "@mantine/core";
+import { Container, SegmentedControl, Space, Title } from "@mantine/core";
 import { useMemo } from "react";
 import { Outlet, useNavigate, useLocation } from "react-router";
 

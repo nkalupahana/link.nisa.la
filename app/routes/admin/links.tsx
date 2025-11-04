@@ -1,10 +1,19 @@
 import orm from "~/db";
 import { Link } from "~/entities/link";
 import type { Route } from "./+types/links";
-import { Button, Group, Modal, Stack, Table, TextInput } from "@mantine/core";
+import {
+  Alert,
+  Button,
+  Group,
+  Modal,
+  Stack,
+  Table,
+  TextInput,
+} from "@mantine/core";
 import { IconPlus, IconEdit, IconTrash } from "@tabler/icons-react";
 import { useState } from "react";
-import { Form, redirect } from "react-router";
+import { Form, useFetcher } from "react-router";
+import { useOnFetcherSuccess } from "~/hooks";
 
 export const loader = async () => {
   const links = await orm.em.find(Link, {});
@@ -24,7 +33,17 @@ export const action = async ({ request }: Route.ActionArgs) => {
     const url = formData.get("url") as string;
 
     const link = new Link(slug, url);
-    await orm.em.persistAndFlush(link);
+    try {
+      await orm.em.persistAndFlush(link);
+    } catch (error) {
+      if (
+        error instanceof Error &&
+        error.message.includes("item_slug_unique")
+      ) {
+        return { error: "Slug already exists" };
+      }
+      throw error;
+    }
   } else if (intent === "edit") {
     const id = formData.get("id") as string;
     const slug = formData.get("slug") as string;
@@ -33,12 +52,24 @@ export const action = async ({ request }: Route.ActionArgs) => {
     const link = await orm.em.findOneOrFail(Link, parseInt(id));
     link.slug = slug;
     link.url = url;
-    await orm.em.flush();
+    try {
+      await orm.em.flush();
+    } catch (error) {
+      if (
+        error instanceof Error &&
+        error.message.includes("item_slug_unique")
+      ) {
+        return {
+          error: "Slug already exists",
+        };
+      }
+      throw error;
+    }
   } else {
     throw new Error(`Invalid intent: ${intent}`);
   }
 
-  return redirect("/admin/links");
+  return { error: null };
 };
 
 const Links = ({ loaderData }: Route.ComponentProps) => {
@@ -46,6 +77,12 @@ const Links = ({ loaderData }: Route.ComponentProps) => {
   const [editingLink, setEditingLink] = useState<
     (typeof loaderData.links)[number] | null
   >(null);
+  const fetcher = useFetcher<typeof action>();
+  useOnFetcherSuccess(fetcher, () => {
+    if (!fetcher.data?.error) {
+      handleClose();
+    }
+  });
 
   const handleAdd = () => {
     setEditingLink(null);
@@ -60,6 +97,7 @@ const Links = ({ loaderData }: Route.ComponentProps) => {
   const handleClose = () => {
     setOpened(false);
     setEditingLink(null);
+    fetcher.unstable_reset();
   };
 
   return (
@@ -103,7 +141,12 @@ const Links = ({ loaderData }: Route.ComponentProps) => {
         opened={opened}
         onClose={handleClose}
       >
-        <Form method="post" onSubmit={handleClose}>
+        <fetcher.Form method="post">
+          {fetcher.data?.error && (
+            <Alert color="red" mb="sm">
+              {fetcher.data.error}
+            </Alert>
+          )}
           <input
             type="hidden"
             name="intent"
@@ -132,7 +175,7 @@ const Links = ({ loaderData }: Route.ComponentProps) => {
               <Button type="submit">{editingLink ? "Save" : "Add"}</Button>
             </Stack>
           </Modal.Body>
-        </Form>
+        </fetcher.Form>
       </Modal>
     </Group>
   );
