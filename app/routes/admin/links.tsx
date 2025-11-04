@@ -87,11 +87,13 @@ const Links = ({ loaderData }: Route.ComponentProps) => {
   const handleAdd = () => {
     setEditingLink(null);
     setOpened(true);
+    fetcher.unstable_reset();
   };
 
   const handleEdit = (link: (typeof loaderData.links)[number]) => {
     setEditingLink(link);
     setOpened(true);
+    fetcher.unstable_reset();
   };
 
   const handleClose = () => {
