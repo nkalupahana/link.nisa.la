@@ -172,7 +172,9 @@ const Links = ({ loaderData }: Route.ComponentProps) => {
                 defaultValue={editingLink?.url || ""}
                 required
               />
-              <Button type="submit">{editingLink ? "Save" : "Add"}</Button>
+              <Button loading={fetcher.state === "submitting"} type="submit">
+                {editingLink ? "Save" : "Add"}
+              </Button>
             </Stack>
           </Modal.Body>
         </fetcher.Form>
