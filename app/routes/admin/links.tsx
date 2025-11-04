@@ -97,7 +97,6 @@ const Links = ({ loaderData }: Route.ComponentProps) => {
   const handleClose = () => {
     setOpened(false);
     setEditingLink(null);
-    fetcher.unstable_reset();
   };
 
   return (
