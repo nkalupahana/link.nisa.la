@@ -16,8 +16,15 @@ import { Form, useFetcher } from "react-router";
 import { useOnFetcherSuccess } from "~/hooks";
 
 export const loader = async () => {
-  const links = await orm.em.find(Link, {});
-  return { links };
+  const links = await orm.em.find(Link, {}, { populate: ["visits"] });
+  return {
+    links: links.map((link) => ({
+      id: link.id,
+      slug: link.slug,
+      url: link.url,
+      visits: link.visits.length,
+    })),
+  };
 };
 
 export const action = async ({ request }: Route.ActionArgs) => {
@@ -111,6 +118,7 @@ const Links = ({ loaderData }: Route.ComponentProps) => {
           <Table.Tr>
             <Table.Th>Slug</Table.Th>
             <Table.Th>URL</Table.Th>
+            <Table.Th>Visits</Table.Th>
             <Table.Th>Actions</Table.Th>
           </Table.Tr>
         </Table.Thead>
@@ -119,6 +127,7 @@ const Links = ({ loaderData }: Route.ComponentProps) => {
             <Table.Tr key={link.id}>
               <Table.Td>{link.slug}</Table.Td>
               <Table.Td>{link.url}</Table.Td>
+              <Table.Td>{link.visits}</Table.Td>
               <Table.Td>
                 <Group gap="xs">
                   <Button onClick={() => handleEdit(link)} size="xs">
