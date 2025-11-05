@@ -3,7 +3,8 @@ import type { Route } from "./+types/redirect";
 import orm from "~/db";
 import type { Link } from "~/entities/link";
 
-export async function loader({ params }: Route.LoaderArgs) {
+export async function loader({ request, params }: Route.LoaderArgs) {
+  console.log(request.headers);
   const slug = params["*"];
   const item = await orm.em.findOne(Item, { slug });
 
