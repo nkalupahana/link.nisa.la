@@ -1,10 +1,12 @@
 import { BaseEntity, EntitySchema } from "@mikro-orm/core";
+import type { Visit } from "./visit";
 
 export class Item extends BaseEntity {
   id!: number;
   slug!: string;
   type!: string;
   createdAt: Date = new Date();
+  visits: Visit[] = [];
 }
 
 export const schema = new EntitySchema<Item>({
@@ -20,5 +22,6 @@ export const schema = new EntitySchema<Item>({
     slug: { type: "string", unique: true },
     type: { type: "string" },
     createdAt: { type: "date" },
+    visits: { kind: "1:m", type: "Visit", mappedBy: "item" },
   },
 });
