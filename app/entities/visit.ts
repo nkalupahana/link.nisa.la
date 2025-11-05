@@ -1,4 +1,4 @@
-import { BaseEntity, EntitySchema } from "@mikro-orm/core";
+import { BaseEntity, Cascade, EntitySchema } from "@mikro-orm/core";
 import type { Item } from "./item";
 
 export class Visit extends BaseEntity {
@@ -19,7 +19,13 @@ export const schema = new EntitySchema<Visit>({
   properties: {
     id: { type: "number", primary: true },
     country: { type: "string", nullable: true },
-    item: { kind: "m:1", type: "Item", inversedBy: "visits" },
+    item: {
+      kind: "m:1",
+      type: "Item",
+      inversedBy: "visits",
+      cascade: [Cascade.ALL],
+      nullable: false,
+    },
     createdAt: { type: "date" },
   },
 });

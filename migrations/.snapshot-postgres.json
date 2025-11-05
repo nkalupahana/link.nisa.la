@@ -164,6 +164,7 @@
             "id"
           ],
           "referencedTableName": "public.item",
+          "deleteRule": "cascade",
           "updateRule": "cascade"
         }
       },
