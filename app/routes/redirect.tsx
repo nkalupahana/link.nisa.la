@@ -20,7 +20,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     orm.em.persistAndFlush(visit);
     return Response.redirect(link.url);
   } else {
-    throw new Response(`Type not understood: ${item.type}`, { status: 500 });
+    throw new Response(`Type not understood`, { status: 500 });
   }
 }
 

@@ -1,10 +1,7 @@
 import { Container, Title } from "@mantine/core";
 
 export function meta() {
-  return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
-  ];
+  return [{ title: "link.nisa.la" }];
 }
 
 export default function Home() {

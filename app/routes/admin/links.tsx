@@ -14,6 +14,7 @@ import { IconPlus, IconEdit, IconTrash } from "@tabler/icons-react";
 import { useState } from "react";
 import { Form, useFetcher } from "react-router";
 import { useOnFetcherSuccess } from "~/hooks";
+import { performAction } from "~/lib/admin/links";
 
 export const loader = async () => {
   const links = await orm.em.find(Link, {}, { populate: ["visits"] });
@@ -29,54 +30,7 @@ export const loader = async () => {
 
 export const action = async ({ request }: Route.ActionArgs) => {
   const formData = await request.formData();
-  const intent = formData.get("intent") as string;
-
-  if (intent === "delete") {
-    const id = formData.get("id") as string;
-
-    await orm.em.removeAndFlush(orm.em.getReference(Link, parseInt(id)));
-  } else if (intent === "add") {
-    const slug = formData.get("slug") as string;
-    const url = formData.get("url") as string;
-
-    const link = new Link(slug, url);
-    try {
-      await orm.em.persistAndFlush(link);
-    } catch (error) {
-      if (
-        error instanceof Error &&
-        error.message.includes("item_slug_unique")
-      ) {
-        return { error: "Slug already exists" };
-      }
-      throw error;
-    }
-  } else if (intent === "edit") {
-    const id = formData.get("id") as string;
-    const slug = formData.get("slug") as string;
-    const url = formData.get("url") as string;
-
-    const link = await orm.em.findOneOrFail(Link, parseInt(id));
-    link.slug = slug;
-    link.url = url;
-    try {
-      await orm.em.flush();
-    } catch (error) {
-      if (
-        error instanceof Error &&
-        error.message.includes("item_slug_unique")
-      ) {
-        return {
-          error: "Slug already exists",
-        };
-      }
-      throw error;
-    }
-  } else {
-    throw new Error(`Invalid intent: ${intent}`);
-  }
-
-  return { error: null };
+  return performAction(formData);
 };
 
 const Links = ({ loaderData }: Route.ComponentProps) => {
@@ -134,9 +88,14 @@ const Links = ({ loaderData }: Route.ComponentProps) => {
                     <IconEdit size={16} />
                   </Button>
                   <Form method="post">
-                    <input type="hidden" name="intent" value="delete" />
                     <input type="hidden" name="id" value={link.id} />
-                    <Button type="submit" color="red" size="xs">
+                    <Button
+                      type="submit"
+                      name="intent"
+                      value="delete"
+                      color="red"
+                      size="xs"
+                    >
                       <IconTrash size={16} />
                     </Button>
                   </Form>
@@ -157,11 +116,6 @@ const Links = ({ loaderData }: Route.ComponentProps) => {
               {fetcher.data.error}
             </Alert>
           )}
-          <input
-            type="hidden"
-            name="intent"
-            value={editingLink ? "edit" : "add"}
-          />
           {editingLink && (
             <input type="hidden" name="id" value={editingLink.id} />
           )}
@@ -182,7 +136,12 @@ const Links = ({ loaderData }: Route.ComponentProps) => {
                 defaultValue={editingLink?.url || ""}
                 required
               />
-              <Button loading={fetcher.state === "submitting"} type="submit">
+              <Button
+                name="intent"
+                value={editingLink ? "update" : "create"}
+                loading={fetcher.state === "submitting"}
+                type="submit"
+              >
                 {editingLink ? "Save" : "Add"}
               </Button>
             </Stack>

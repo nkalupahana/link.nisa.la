@@ -1,42 +1,40 @@
 {
-  "namespaces": [
-    "public"
-  ],
-  "name": "public",
+  "namespaces": [],
   "tables": [
     {
       "columns": {
         "id": {
           "name": "id",
-          "type": "serial",
+          "type": "integer",
           "unsigned": false,
           "autoincrement": true,
           "primary": true,
           "nullable": false,
+          "length": null,
           "mappedType": "integer"
         },
         "slug": {
           "name": "slug",
-          "type": "varchar(255)",
+          "type": "text",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "length": 255,
-          "mappedType": "string"
+          "length": null,
+          "mappedType": "text"
         },
         "type": {
           "name": "type",
-          "type": "varchar(255)",
+          "type": "text",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "length": 255,
+          "length": null,
           "enumItems": [
             "link"
           ],
-          "mappedType": "string"
+          "mappedType": "text"
         },
         "created_at": {
           "name": "created_at",
@@ -45,22 +43,21 @@
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "length": 0,
+          "length": null,
           "mappedType": "date"
         },
         "url": {
           "name": "url",
-          "type": "varchar(255)",
+          "type": "text",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 255,
-          "mappedType": "string"
+          "length": null,
+          "mappedType": "text"
         }
       },
       "name": "item",
-      "schema": "public",
       "indexes": [
         {
           "columnNames": [
@@ -83,7 +80,7 @@
           "unique": false
         },
         {
-          "keyName": "item_pkey",
+          "keyName": "primary",
           "columnNames": [
             "id"
           ],
@@ -101,30 +98,32 @@
       "columns": {
         "id": {
           "name": "id",
-          "type": "serial",
+          "type": "integer",
           "unsigned": false,
           "autoincrement": true,
           "primary": true,
           "nullable": false,
+          "length": null,
           "mappedType": "integer"
         },
         "country": {
           "name": "country",
-          "type": "varchar(255)",
+          "type": "text",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": true,
-          "length": 255,
-          "mappedType": "string"
+          "length": null,
+          "mappedType": "text"
         },
         "item_id": {
           "name": "item_id",
-          "type": "int",
+          "type": "integer",
           "unsigned": false,
           "autoincrement": false,
           "primary": false,
           "nullable": false,
+          "length": null,
           "mappedType": "integer"
         },
         "created_at": {
@@ -134,15 +133,24 @@
           "autoincrement": false,
           "primary": false,
           "nullable": false,
-          "length": 0,
+          "length": null,
           "mappedType": "date"
         }
       },
       "name": "visit",
-      "schema": "public",
       "indexes": [
         {
-          "keyName": "visit_pkey",
+          "columnNames": [
+            "item_id"
+          ],
+          "composite": false,
+          "keyName": "visit_item_id_index",
+          "constraint": false,
+          "primary": false,
+          "unique": false
+        },
+        {
+          "keyName": "primary",
           "columnNames": [
             "id"
           ],
@@ -159,11 +167,11 @@
           "columnNames": [
             "item_id"
           ],
-          "localTableName": "public.visit",
+          "localTableName": "visit",
           "referencedColumnNames": [
             "id"
           ],
-          "referencedTableName": "public.item",
+          "referencedTableName": "item",
           "deleteRule": "cascade",
           "updateRule": "cascade"
         }
