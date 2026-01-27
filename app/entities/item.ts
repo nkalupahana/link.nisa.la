@@ -15,6 +15,7 @@ export const schema = new EntitySchema<Item>({
   discriminatorColumn: "type",
   discriminatorMap: {
     link: "Link",
+    paste: "Paste",
   },
   abstract: true,
   properties: {
