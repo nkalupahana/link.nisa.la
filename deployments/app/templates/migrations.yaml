@@ -3,7 +3,7 @@ kind: Job
 metadata:
   name: link-shortener-migrations
   annotations:
-    "helm.sh/hook": pre-install, pre-upgrade
+    "helm.sh/hook": post-install, pre-upgrade
     "helm.sh/hook-delete-policy": hook-succeeded
 spec:
   template:
