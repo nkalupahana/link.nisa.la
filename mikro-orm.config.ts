@@ -9,7 +9,7 @@ const config = {
   driver: SqliteDriver,
   dbName: process.env.DB_PATH || "sqlite.db",
   entities: [Item, Link, Visit, Paste],
-  debug: true,
+  debug: process.env.NODE_ENV === "development",
   extensions: [Migrator],
 } satisfies SqliteOptions;
 
