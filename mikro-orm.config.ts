@@ -6,7 +6,7 @@ import { Migrator } from "@mikro-orm/migrations";
 
 const config = {
   driver: SqliteDriver,
-  dbName: "sqlite.db",
+  dbName: process.env.DB_PATH || "sqlite.db",
   entities: [Item, Link, Visit],
   debug: true,
   extensions: [Migrator],

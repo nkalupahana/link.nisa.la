@@ -17,12 +17,12 @@ spec:
           image: "link-shortener:{{ .Values.image.tag }}"
           command: ["npm", "run", "orm", "--", "migration:up"]
           env:
-            - name: POSTGRES_HOST
-              value: postgres-postgresql.default.svc.cluster.local
-            - name: POSTGRES_USER
-              value: pguser
-            - name: POSTGRES_PASSWORD
-              valueFrom:
-                secretKeyRef:
-                  name: postgres-secret
-                  key: user-password
+            - name: DB_PATH
+              value: /data/sqlite.db
+          volumeMounts:
+            - name: db-storage
+              mountPath: /data
+      volumes:
+        - name: db-storage
+          persistentVolumeClaim:
+            claimName: db-pvc

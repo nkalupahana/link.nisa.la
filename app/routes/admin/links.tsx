@@ -16,6 +16,10 @@ import { Form, useFetcher } from "react-router";
 import { useOnFetcherSuccess } from "~/hooks";
 import { performAction } from "~/lib/admin/links";
 
+export const meta = () => {
+  return [{ title: "Admin | Links" }];
+};
+
 export const loader = async () => {
   const links = await orm.em.find(Link, {}, { populate: ["visits"] });
   return {
