@@ -4,6 +4,8 @@ import orm from "~/db";
 import type { Link } from "~/entities/link";
 import { Visit } from "~/entities/visit";
 import type { Paste } from "~/entities/paste";
+import { Button, Container, Stack, Textarea } from "@mantine/core";
+import { IconCopy } from "@tabler/icons-react";
 
 const createVisit = async (item: Item, request: Request) => {
   const visit = new Visit(item);
@@ -25,18 +27,35 @@ export async function loader({ request, params }: Route.LoaderArgs) {
   } else if (item.type === "paste") {
     await createVisit(item, request);
     const paste = item as Paste;
-    return new Response(paste.content, {
-      headers: {
-        "Content-Type": "text/plain",
-      },
-    });
+    return {
+      type: "paste",
+      content: paste.content,
+    };
   } else {
     throw new Response(`Type not understood`, { status: 500 });
   }
 }
 
-const Redirect = () => {
-  return <div>Redirecting...</div>;
+const Redirect = ({ loaderData }: Route.ComponentProps) => {
+  return (
+    <Container my="md">
+      {loaderData.type === "paste" ? (
+        <Stack>
+          <div>
+            <Button
+              leftSection={<IconCopy size={16} />}
+              onClick={() => navigator.clipboard.writeText(loaderData.content)}
+            >
+              Copy
+            </Button>
+          </div>
+          <Textarea value={loaderData.content} readOnly autosize />
+        </Stack>
+      ) : (
+        <div>Redirecting...</div>
+      )}
+    </Container>
+  );
 };
 
 export default Redirect;

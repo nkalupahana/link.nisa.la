@@ -1,7 +1,7 @@
 import { z } from "zod";
 import orm from "~/db";
 import { Link } from "~/entities/link";
-import { UniqueConstraintViolationException } from "@mikro-orm/sqlite";
+import { handleError } from "./shared";
 
 const createLinkSchema = z.object({
     intent: z.literal("create"),
@@ -22,15 +22,6 @@ const deleteLinkSchema = z.object({
 });
 
 const linkSchema = z.discriminatedUnion("intent", [createLinkSchema, updateLinkSchema, deleteLinkSchema]);
-
-const handleError = (error: unknown) => {
-    if (error instanceof UniqueConstraintViolationException) {
-        return { error: "Slug already exists" };
-    } else if (error instanceof Error) {
-        return { error: error.message };
-    }
-    throw error;
-}
 
 async function createLink(data: z.infer<typeof createLinkSchema>) {
     const { slug, url } = data;

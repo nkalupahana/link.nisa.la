@@ -2,7 +2,8 @@ import orm from "~/db";
 import type { Route } from "./+types/pastes";
 import AdminTable from "~/components/AdminTable";
 import { Paste } from "~/entities/paste";
-import { Textarea, TextInput } from "@mantine/core";
+import { Textarea } from "@mantine/core";
+import { performAction } from "~/lib/admin/pastes";
 
 export const meta = () => {
   return [{ title: "Admin | Pastes" }];
@@ -16,6 +17,11 @@ export const loader = async () => {
     content: paste.content,
     visits: paste.visits.length,
   }));
+};
+
+export const action = async ({ request }: Route.ActionArgs) => {
+  const formData = await request.formData();
+  return performAction(formData);
 };
 
 const Pastes = ({ loaderData }: Route.ComponentProps) => {
