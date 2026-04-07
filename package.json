@@ -46,7 +46,7 @@
     "prettier": "3.6.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.2",
-    "vite": "^7.1.7",
+    "vite": "^7.3.2",
     "vite-tsconfig-paths": "^5.1.4"
   }
 }
